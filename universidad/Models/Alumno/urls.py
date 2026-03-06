@@ -16,3 +16,5 @@ urlpatterns = [
     path('inscripciones/', views.inscripciones_list, name='inscripciones_list'),
     path('notas/',         views.notas_list,         name='notas_list'),
 ]
+
+
