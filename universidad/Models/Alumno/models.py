@@ -17,13 +17,14 @@ class Alumno(models.Model):
         db_table = 'alumno'
 
 class Catedratico(models.Model):
-    first_name = models.CharField("nombres", max_length=100)
-    last_name  = models.CharField("apellidos", max_length=100)
-    phone      = models.CharField("teléfono", max_length=20, blank=True)
-    is_active  = models.BooleanField("activo", default=True)
+    nombres = models.CharField("nombres", max_length=100)
+    apellidos  = models.CharField("apellidos", max_length=100)
+    correo = models.EmailField(unique=True)
+    telefono      = models.CharField("teléfono", max_length=20, blank=True)
+    activo  = models.BooleanField("activo", default=True)
 
     def __str__(self):
-        return f"{self.first_name} {self.last_name}"
+        return f"{self.nombres} {self.apellidos}"
 
     class Meta:
         db_table = 'catedratico'
@@ -32,7 +33,7 @@ class Curso(models.Model):
     nombre = models.CharField(max_length=120)
     codigo = models.CharField(max_length=20, unique=True)
     creditos = models.PositiveSmallIntegerField(default=0)
-    is_active = models.BooleanField(default=True)
+    activo = models.BooleanField(default=True)
 
     def __str__(self):
         return f"{self.codigo} - {self.nombre}"
@@ -45,7 +46,7 @@ class AsignacionCurso(models.Model):
     catedratico = models.ForeignKey(Catedratico, on_delete=models.PROTECT)
     horario = models.CharField(max_length=100)
     aula = models.CharField(max_length=50, blank=True)
-    is_active = models.BooleanField(default=True)
+    activo = models.BooleanField(default=True)
 
     def __str__(self):
         return f"{self.curso.codigo} / {self.catedratico} / {self.horario}"
