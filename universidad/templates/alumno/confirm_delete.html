@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Eliminar Alumno</h2>
+
+  <div class="alert alert-warning mt-3">
+    ¿Seguro que deseas eliminar a <b>{{ alumno.first_name }} {{ alumno.last_name }}</b>?
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+    <a class="btn btn-secondary" href="{% url 'alumno:list' %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

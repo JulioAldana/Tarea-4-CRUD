@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Detalle de Alumno</h2>
+
+  <div class="card mt-3">
+    <div class="card-body">
+      <p><b>Nombres:</b> {{ alumno.first_name }}</p>
+      <p><b>Apellidos:</b> {{ alumno.last_name }}</p>
+      <p><b>Correo:</b> {{ alumno.email }}</p>
+      <p><b>Teléfono:</b> {{ alumno.phone }}</p>
+      <p><b>Género:</b> {{ alumno.gender }}</p>
+      <p><b>Fecha de nacimiento:</b> {{ alumno.birth_date }}</p>
+      <p><b>Activo:</b> {{ alumno.is_active }}</p>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <a class="btn btn-secondary" href="{% url 'alumno:list' %}">Volver</a>
+    <a class="btn btn-warning" href="{% url 'alumno:edit' alumno.id %}">Editar</a>
+  </div>
+</div>
+{% endblock %}
