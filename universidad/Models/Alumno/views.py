@@ -57,11 +57,50 @@ def alumno_delete(request, pk):
 
 # --- mis demas views ---
 
+# ===== CRUD CATEDRATICO =====
+
+from .models import Catedratico
+from .forms import CatedraticoForm
+
+def catedratico_list(request, catedratico=None):
+    catedraticos = Catedratico.objects.all()
+    return render(request, "catedratico/list.html", {"catedraticos": catedraticos})
+
+def catedratico_detail(request, pk):
+    catedratico = get_object_or_404(Catedratico, pk=pk)
+    return render(request, "catedratico/detail.html", {"catedratico": catedratico})
+
+def catedratico_create(request):
+    form = CatedraticoForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Catedrático creado correctamente.")
+        return redirect("alumno:catedratico_list")
+    return render(request, "catedratico/form.html", {"form": form, "title": "Nuevo Catedrático"})
+
+def catedratico_edit(request, pk):
+    catedratico = get_object_or_404(Catedratico, pk=pk)
+    form = CatedraticoForm(request.POST or None, instance=catedratico)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Catedrático actualizado correctamente.")
+        return redirect("alumno:catedratico_list")
+    return render(request, "catedratico/form.html", {
+        "form": form,
+        "title": f"Editar: {catedratico.nombres} {catedratico.apellidos}"
+    })
+
+def catedratico_delete(request, pk):
+    catedratico = get_object_or_404(Catedratico, pk=pk)
+    if request.method == "POST":
+        catedratico.delete()
+        messages.success(request, "Catedrático eliminado.")
+        return redirect("alumno:catedratico_list")
+    return render(request, "catedratico/confirm_delete.html", {"catedratico": catedratico})
+    return render(request, "catedratico/confirm_delete.html", {"catedratico": catedratico})
+
 def cursos_list(request):
     return render(request, "alumno/cursos.html")
-
-def catedraticos_list(request):
-    return render(request, "alumno/catedraticos.html")
 
 def asignaciones_list(request):
     return render(request, "alumno/asignaciones.html")

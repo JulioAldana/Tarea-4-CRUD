@@ -19,7 +19,7 @@ class Alumno(models.Model):
 class Catedratico(models.Model):
     nombres = models.CharField("nombres", max_length=100)
     apellidos  = models.CharField("apellidos", max_length=100)
-    correo = models.EmailField(unique=True)
+    correo = models.EmailField(unique=True, null=True, blank=True)
     telefono      = models.CharField("teléfono", max_length=20, blank=True)
     activo  = models.BooleanField("activo", default=True)
 

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Catedráticos</h2>
+    <a class="btn btn-primary" href="{% url 'alumno:catedratico_create' %}">Nuevo</a>
+  </div>
+
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Activo</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in catedraticos %}
+      <tr>
+        <td>{{ c.nombres }} {{ c.apellidos }}</td>
+        <td>{{ c.correo }}</td>
+        <td>{{ c.telefono }}</td>
+        <td>{{ c.activo }}</td>
+        <td>
+          <a class="btn btn-sm btn-info" href="{% url 'alumno:catedratico_detail' c.id %}">Ver</a>
+          <a class="btn btn-sm btn-warning" href="{% url 'alumno:catedratico_edit' c.id %}">Editar</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'alumno:catedratico_delete' c.id %}">Eliminar</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No hay catedráticos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
