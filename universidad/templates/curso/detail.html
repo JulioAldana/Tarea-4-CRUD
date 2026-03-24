@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Detalle del Curso</h2>
+  <ul class="mt-3">
+    <li><b>Código:</b> {{ curso.codigo }}</li>
+    <li><b>Nombre:</b> {{ curso.nombre }}</li>
+    <li><b>Créditos:</b> {{ curso.creditos }}</li>
+    <li><b>Activo:</b> {{ curso.activo }}</li>
+  </ul>
+  <a class="btn btn-secondary" href="{% url 'alumno:curso_list' %}">Volver</a>
+</div>
+{% endblock %}

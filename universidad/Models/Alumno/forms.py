@@ -1,5 +1,5 @@
 from django import forms
-from .models import Alumno, Catedratico
+from .models import Alumno, Catedratico, Curso
 
 class AlumnoForm(forms.ModelForm):
     class Meta:
@@ -69,6 +69,31 @@ class CatedraticoForm(forms.ModelForm):
             'telefono': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Teléfono (opcional)'
+            }),
+            'activo': forms.CheckboxInput(attrs={
+                'class': 'form-check-input'
+            }),
+        }
+
+#curso
+
+class CursoForm(forms.ModelForm):
+    class Meta:
+        model = Curso
+        fields = ['nombre', 'codigo', 'creditos', 'activo']
+
+        widgets = {
+            'nombre': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nombre del curso'
+            }),
+            'codigo': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Código (ej: PROG3)'
+            }),
+            'creditos': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'min': 0
             }),
             'activo': forms.CheckboxInput(attrs={
                 'class': 'form-check-input'

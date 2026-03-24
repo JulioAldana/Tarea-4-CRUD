@@ -99,8 +99,43 @@ def catedratico_delete(request, pk):
     return render(request, "catedratico/confirm_delete.html", {"catedratico": catedratico})
     return render(request, "catedratico/confirm_delete.html", {"catedratico": catedratico})
 
-def cursos_list(request):
-    return render(request, "alumno/cursos.html")
+# curso
+
+from .models import Curso
+from .forms import CursoForm
+
+def curso_list(request):
+    cursos = Curso.objects.all()
+    return render(request, "curso/list.html", {"cursos": cursos})
+
+def curso_detail(request, pk):
+    curso = get_object_or_404(Curso, pk=pk)
+    return render(request, "curso/detail.html", {"curso": curso})
+
+def curso_create(request):
+    form = CursoForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Curso creado correctamente.")
+        return redirect("alumno:curso_list")
+    return render(request, "curso/form.html", {"form": form, "title": "Nuevo Curso"})
+
+def curso_edit(request, pk):
+    curso = get_object_or_404(Curso, pk=pk)
+    form = CursoForm(request.POST or None, instance=curso)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Curso actualizado correctamente.")
+        return redirect("alumno:curso_list")
+    return render(request, "curso/form.html", {"form": form, "title": f"Editar Curso: {curso.codigo}"})
+
+def curso_delete(request, pk):
+    curso = get_object_or_404(Curso, pk=pk)
+    if request.method == "POST":
+        curso.delete()
+        messages.success(request, "Curso eliminado.")
+        return redirect("alumno:curso_list")
+    return render(request, "curso/confirm_delete.html", {"curso": curso})
 
 def asignaciones_list(request):
     return render(request, "alumno/asignaciones.html")
