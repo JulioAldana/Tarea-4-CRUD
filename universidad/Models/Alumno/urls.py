@@ -23,9 +23,15 @@ urlpatterns = [
     path("cursos/<int:pk>/editar/", views.curso_edit, name="curso_edit"),
     path("cursos/<int:pk>/eliminar/", views.curso_delete, name="curso_delete"),
 
+#para el crud de asignaciones
 
+    path("asignaciones/", views.asignacion_list, name="asignacion_list"),
+    path("asignaciones/crear/", views.asignacion_create, name="asignacion_create"),
+    path("asignaciones/<int:pk>/", views.asignacion_detail, name="asignacion_detail"),
+    path("asignaciones/<int:pk>/editar/", views.asignacion_edit, name="asignacion_edit"),
+    path("asignaciones/<int:pk>/eliminar/", views.asignacion_delete, name="asignacion_delete"),
 
-    path('asignaciones/',  views.asignaciones_list,  name='asignaciones_list'),
+#para inscripciones
     path('inscripciones/', views.inscripciones_list, name='inscripciones_list'),
     path('notas/',         views.notas_list,         name='notas_list'),
 ]

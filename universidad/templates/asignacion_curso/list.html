@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Asignaciones</h2>
+    <a class="btn btn-primary" href="{% url 'alumno:asignacion_create' %}">Nuevo</a>
+  </div>
+
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Curso</th><th>Catedrático</th><th>Horario</th><th>Aula</th><th>Activo</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in asignaciones %}
+      <tr>
+        <td>{{ a.curso.codigo }} - {{ a.curso.nombre }}</td>
+        <td>{{ a.catedratico.nombres }} {{ a.catedratico.apellidos }}</td>
+        <td>{{ a.horario }}</td>
+        <td>{{ a.aula }}</td>
+        <td>{{ a.activo }}</td>
+        <td>
+          <a class="btn btn-sm btn-info" href="{% url 'alumno:asignacion_detail' a.id %}">Ver</a>
+          <a class="btn btn-sm btn-warning" href="{% url 'alumno:asignacion_edit' a.id %}">Editar</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'alumno:asignacion_delete' a.id %}">Eliminar</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No hay asignaciones.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

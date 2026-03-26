@@ -57,7 +57,7 @@ def alumno_delete(request, pk):
 
 # --- mis demas views ---
 
-# ===== CRUD CATEDRATICO =====
+#Catedratico
 
 from .models import Catedratico
 from .forms import CatedraticoForm
@@ -137,11 +137,49 @@ def curso_delete(request, pk):
         return redirect("alumno:curso_list")
     return render(request, "curso/confirm_delete.html", {"curso": curso})
 
-def asignaciones_list(request):
-    return render(request, "alumno/asignaciones.html")
+
+#asignaciones
+
+from .models import AsignacionCurso
+from .forms import AsignacionCursoForm
+
+def asignacion_list(request):
+    asignaciones = AsignacionCurso.objects.select_related("curso", "catedratico").all()
+    return render(request, "asignacion_curso/list.html", {"asignaciones": asignaciones})
+
+def asignacion_detail(request, pk):
+    asignacion = get_object_or_404(AsignacionCurso, pk=pk)
+    return render(request, "asignacion_curso/detail.html", {"asignacion": asignacion})
+
+def asignacion_create(request):
+    form = AsignacionCursoForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Asignación creada correctamente.")
+        return redirect("alumno:asignacion_list")
+    return render(request, "asignacion_curso/form.html", {"form": form, "title": "Nueva Asignación"})
+
+def asignacion_edit(request, pk):
+    asignacion = get_object_or_404(AsignacionCurso, pk=pk)
+    form = AsignacionCursoForm(request.POST or None, instance=asignacion)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Asignación actualizada correctamente.")
+        return redirect("alumno:asignacion_list")
+    return render(request, "asignacion_curso/form.html", {"form": form, "title": "Editar Asignación"})
+
+def asignacion_delete(request, pk):
+    asignacion = get_object_or_404(AsignacionCurso, pk=pk)
+    if request.method == "POST":
+        asignacion.delete()
+        messages.success(request, "Asignación eliminada.")
+        return redirect("alumno:asignacion_list")
+    return render(request, "asignacion_curso/confirm_delete.html", {"asignacion": asignacion})
 
 def inscripciones_list(request):
     return render(request, "alumno/inscripciones.html")
 
 def notas_list(request):
     return render(request, "alumno/notas.html")
+
+#

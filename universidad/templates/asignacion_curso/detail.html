@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Detalle de Asignación</h2>
+  <ul class="mt-3">
+    <li><b>Curso:</b> {{ asignacion.curso.codigo }} - {{ asignacion.curso.nombre }}</li>
+    <li><b>Catedrático:</b> {{ asignacion.catedratico.nombres }} {{ asignacion.catedratico.apellidos }}</li>
+    <li><b>Horario:</b> {{ asignacion.horario }}</li>
+    <li><b>Aula:</b> {{ asignacion.aula }}</li>
+    <li><b>Activo:</b> {{ asignacion.activo }}</li>
+  </ul>
+  <a class="btn btn-secondary" href="{% url 'alumno:asignacion_list' %}">Volver</a>
+</div>
+{% endblock %}
