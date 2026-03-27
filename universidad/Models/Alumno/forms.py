@@ -1,5 +1,5 @@
 from django import forms
-from .models import Alumno, Catedratico, Curso, AsignacionCurso
+from .models import Alumno, Catedratico, Curso, AsignacionCurso, InscripcionAlumno, Nota
 
 class AlumnoForm(forms.ModelForm):
     class Meta:
@@ -119,4 +119,26 @@ class AsignacionCursoForm(forms.ModelForm):
                 'placeholder': 'Aula (opcional)'
             }),
             'activo': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        }
+
+#Inscripcion
+
+class InscripcionAlumnoForm(forms.ModelForm):
+    class Meta:
+        model = InscripcionAlumno
+        fields = ['alumno', 'asignacion']
+        widgets = {
+            'alumno': forms.Select(attrs={'class': 'form-select'}),
+            'asignacion': forms.Select(attrs={'class': 'form-select'}),
+        }
+
+#Nota
+
+class NotaForm(forms.ModelForm):
+    class Meta:
+        model = Nota
+        fields = ['nota']
+        widgets = {
+            'nota': forms.Select(attrs={'class': 'form-select'}),
+
         }

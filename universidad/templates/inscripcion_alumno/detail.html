@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Detalle de Inscripción</h2>
+  <ul class="mt-3">
+    <li><b>Alumno:</b> {{ inscripcion.alumno.first_name }} {{ inscripcion.alumno.last_name }}</li>
+    <li><b>Curso:</b> {{ inscripcion.asignacion.curso.codigo }} - {{ inscripcion.asignacion.curso.nombre }}</li>
+    <li><b>Catedrático:</b> {{ inscripcion.asignacion.catedratico }}</li>
+    <li><b>Horario:</b> {{ inscripcion.asignacion.horario }}</li>
+    <li><b>Fecha:</b> {{ inscripcion.fecha_asignacion }}</li>
+  </ul>
+  <a class="btn btn-secondary" href="{% url 'alumno:inscripcion_list' %}">Volver</a>
+</div>
+{% endblock %}

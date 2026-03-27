@@ -182,4 +182,40 @@ def inscripciones_list(request):
 def notas_list(request):
     return render(request, "alumno/notas.html")
 
-#
+#incripcion
+
+from .models import InscripcionAlumno
+from .forms import InscripcionAlumnoForm
+
+def inscripcion_list(request):
+    inscripciones = InscripcionAlumno.objects.select_related("alumno", "asignacion").all()
+    return render(request, "inscripcion_alumno/list.html", {"inscripciones": inscripciones})
+
+def inscripcion_detail(request, pk):
+    inscripcion = get_object_or_404(InscripcionAlumno, pk=pk)
+    return render(request, "inscripcion_alumno/detail.html", {"inscripcion": inscripcion})
+
+def inscripcion_create(request):
+    form = InscripcionAlumnoForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Inscripción creada correctamente.")
+        return redirect("alumno:inscripcion_list")
+    return render(request, "inscripcion_alumno/form.html", {"form": form, "title": "Nueva Inscripción"})
+
+def inscripcion_edit(request, pk):
+    inscripcion = get_object_or_404(InscripcionAlumno, pk=pk)
+    form = InscripcionAlumnoForm(request.POST or None, instance=inscripcion)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Inscripción actualizada correctamente.")
+        return redirect("alumno:inscripcion_list")
+    return render(request, "inscripcion_alumno/form.html", {"form": form, "title": "Editar Inscripción"})
+
+def inscripcion_delete(request, pk):
+    inscripcion = get_object_or_404(InscripcionAlumno, pk=pk)
+    if request.method == "POST":
+        inscripcion.delete()
+        messages.success(request, "Inscripción eliminada.")
+        return redirect("alumno:inscripcion_list")
+    return render(request, "inscripcion_alumno/confirm_delete.html", {"inscripcion": inscripcion})

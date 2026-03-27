@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Eliminar Inscripción</h2>
+  <div class="alert alert-warning mt-3">
+    ¿Seguro que deseas eliminar la inscripción de
+    <b>{{ inscripcion.alumno }}</b> en <b>{{ inscripcion.asignacion.curso.codigo }}</b>?
+  </div>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+    <a class="btn btn-secondary" href="{% url 'alumno:inscripcion_list' %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Inscripciones</h2>
+    <a class="btn btn-primary" href="{% url 'alumno:inscripcion_create' %}">Nuevo</a>
+  </div>
+
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Alumno</th><th>Asignación</th><th>Fecha</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in inscripciones %}
+      <tr>
+        <td>{{ i.alumno.first_name }} {{ i.alumno.last_name }}</td>
+        <td>{{ i.asignacion.curso.codigo }} / {{ i.asignacion.catedratico }}</td>
+        <td>{{ i.fecha_asignacion }}</td>
+        <td>
+          <a class="btn btn-sm btn-info" href="{% url 'alumno:inscripcion_detail' i.id %}">Ver</a>
+          <a class="btn btn-sm btn-warning" href="{% url 'alumno:inscripcion_edit' i.id %}">Editar</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'alumno:inscripcion_delete' i.id %}">Eliminar</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No hay inscripciones.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

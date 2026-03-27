@@ -32,7 +32,15 @@ urlpatterns = [
     path("asignaciones/<int:pk>/eliminar/", views.asignacion_delete, name="asignacion_delete"),
 
 #para inscripciones
-    path('inscripciones/', views.inscripciones_list, name='inscripciones_list'),
+
+    path("inscripciones/", views.inscripcion_list, name="inscripcion_list"),
+    path("inscripciones/crear/", views.inscripcion_create, name="inscripcion_create"),
+    path("inscripciones/<int:pk>/", views.inscripcion_detail, name="inscripcion_detail"),
+    path("inscripciones/<int:pk>/editar/", views.inscripcion_edit, name="inscripcion_edit"),
+    path("inscripciones/<int:pk>/eliminar/", views.inscripcion_delete, name="inscripcion_delete"),
+
+
+#para notas
     path('notas/',         views.notas_list,         name='notas_list'),
 ]
 
